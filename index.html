@@ -71,6 +71,13 @@ nav a.blk-miss,nav a.blk-proto,nav a.blk-stage,nav a.blk-form{background:var(--c
 .blk-stage .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
 .blk-stage .steps li{background:var(--cs);border-radius:8px;padding:10px 12px;font-size:.92rem;counter-increment:s}
 .blk-stage .steps li::before{content:counter(s);display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--c);color:var(--surface);text-align:center;font-weight:700;font-size:.8rem;line-height:22px;margin-right:8px}
+.blk-rcp{--c:#a14a2b;--cs:#fbe9e2}
+@media (prefers-color-scheme:dark){.blk-rcp{--c:#f0a184;--cs:#3a2219}}
+nav a.blk-rcp{background:var(--cs);color:var(--c);border:1px solid var(--c)}
+.cta.rcp{background:#a14a2b;color:#fff !important}
+.blk-rcp .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.blk-rcp .steps li{background:var(--cs);border-radius:8px;padding:10px 12px;font-size:.92rem;counter-increment:s}
+.blk-rcp .steps li::before{content:counter(s);display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--c);color:var(--surface);text-align:center;font-weight:700;font-size:.8rem;line-height:22px;margin-right:8px}
 </style>
 </head>
 <body>
@@ -79,7 +86,7 @@ nav a.blk-miss,nav a.blk-proto,nav a.blk-stage,nav a.blk-form{background:var(--c
   <div class="eyebrow">Maison de Santé Pluriprofessionnelle de Sailly-sur-la-Lys · SISA Asclépios</div>
   <h1>Préparation du rapport d'activité 2026</h1>
   <p class="lead">Où en sommes-nous ? Cette page rassemble les actions 2026 et l'état des protocoles, avec les résultats 2025 pour comparaison. Chaque professionnel complète ce qui le concerne via le formulaire en bas de page.</p>
-  <nav><a class="blk-miss" href="#missions">Missions de santé publique</a><a class="blk-proto" href="#protocoles">Protocoles pluriprofessionnels</a><a class="blk-stage" href="#stages">Stages</a><a class="blk-form" href="#completer">Compléter</a></nav>
+  <nav><a class="blk-miss" href="#missions">Missions de santé publique</a><a class="blk-proto" href="#protocoles">Protocoles pluriprofessionnels</a><a class="blk-rcp" href="#rcp">Réunions de concertation</a><a class="blk-stage" href="#stages">Stages</a><a class="blk-form" href="#completer">Compléter</a></nav>
 </header>
 
 <main>
@@ -167,6 +174,17 @@ nav a.blk-miss,nav a.blk-proto,nav a.blk-stage,nav a.blk-form{background:var(--c
   </div>
 </section>
 
+<section id="rcp" class="blk blk-rcp">
+  <h2>Réunions de concertation pluriprofessionnelle (RCP) 2026</h2>
+  <p class="note">Pour le rapport, j'ai besoin de la date de chaque réunion de l'année et du nombre de dossiers analysés à chaque réunion. Une déclaration par réunion suffit. Si vous tenez déjà un tableau de toutes les RCP, vous pouvez l'envoyer en une seule fois.</p>
+  <div class="tbl"><table><thead><tr><th>Rappel 2025</th><th class="n">Réunions</th><th class="n">Dossiers analysés</th></tr></thead><tbody>
+    <tr><td>Total de l'année</td><td class="n">6</td><td class="n">71</td></tr>
+    <tr><td>Dates</td><td colspan="2" class="n" style="white-space:normal">27/01 · 28/03 · 25/04 · 20/06 · 26/09 · 28/11</td></tr>
+  </tbody></table></div>
+  <ol class="steps"><li>Indiquez la date de la réunion</li><li>Indiquez le nombre de dossiers analysés et les professionnels présents</li><li>Si vous le souhaitez, cochez les protocoles abordés et joignez le compte rendu</li></ol>
+  <div id="jot-rcp"><div class="form-box">Chargement du formulaire RCP…</div></div>
+</section>
+
 <section id="stages" class="blk blk-stage">
   <h2>Accueil de stagiaires 2026</h2>
   <p class="note">Chaque professionnel qui accueille un stagiaire ou un interne à la MSP le déclare ici, un formulaire par stage. Ces déclarations alimentent la partie « accueil de stagiaires » du rapport.</p>
@@ -200,6 +218,15 @@ var JOTFORM_STAGES_URL = "https://form.jotform.com/262814145649059";
   var f = document.createElement("iframe"); f.className = "jot"; f.style.minHeight = "1300px"; f.src = JOTFORM_STAGES_URL; f.title = "Formulaire stages"; f.loading = "lazy";
   z.innerHTML = ""; z.appendChild(f);
   var p = document.createElement("p"); p.className = "note"; var a = document.createElement("a"); a.href = JOTFORM_STAGES_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Ouvrir le formulaire stages dans un nouvel onglet"; p.appendChild(a); z.appendChild(p);
+})();
+</script>
+<script>
+(function(){
+  var u = "https://form.jotform.com/263496236069366";
+  var z = document.getElementById("jot-rcp"); if (!z) return;
+  var f = document.createElement("iframe"); f.className = "jot"; f.style.minHeight = "1250px"; f.src = u; f.title = "Formulaire RCP"; f.loading = "lazy";
+  z.innerHTML = ""; z.appendChild(f);
+  var p = document.createElement("p"); p.className = "note"; var a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Ouvrir le formulaire RCP dans un nouvel onglet"; p.appendChild(a); z.appendChild(p);
 })();
 </script>
 </body>
